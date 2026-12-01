@@ -998,9 +998,15 @@ namespace YasiuMath {
     namespace Numeric {
         /** @brief Checks if value is nearly 0, \ref YasiuMath::Constants::EPSILON */
         template<typename T>
-        bool IsNearly0( T Value )
+        bool IsNearly0( T Value, T Eps = YasiuMath::Constants::EPSILON )
         {
-            return std::fabs(Value) <= YasiuMath::Constants::EPSILON;
+            return std::fabs(Value) <= Eps;
+        }
+
+        template<typename T>
+        bool IsNearlyEqual( T Value, T Value2, T Eps = YasiuMath::Constants::EPSILON )
+        {
+            return std::fabs(Value - Value2) <= Eps;
         }
     }
 
