@@ -5,7 +5,9 @@
 
 /// \file
 
+
 #pragma once
+
 
 namespace YasiuMath {
     /** @brief  Constant math values and others */
@@ -15,5 +17,8 @@ namespace YasiuMath {
 
         /** @brief Value used for number stability check */
         constexpr double EPSILON = 1e-8;
+
+        /** @brief Value used for number stability check */
+        constexpr double EPS_Comparison = 1e-6;
     }
-};
+}

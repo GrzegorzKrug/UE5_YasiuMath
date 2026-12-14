@@ -11,6 +11,7 @@
 
 
 #include "Math/MathFwd.h"
+#include "YasiuConstants.h"
 
 
 namespace YasiuMath {
@@ -72,6 +73,89 @@ namespace YasiuMath {
             const FVector2f& InputRange,
             const FVector2f& OutputRange,
             const bool ClampOutput
+        );
+    }
+
+
+    namespace Numeric {
+        /**
+         * @brief Rounding vector using closer decimal
+         * @param Input 
+         * @return 
+         */
+        FIntVector2 YASIUMATH_API RoundVector( const FVector2d& Input );
+
+        /**
+         * @brief Rounding vector using closer decimal
+         * @param Input 
+         * @return 
+         */
+        FIntVector3 YASIUMATH_API RoundVector( const FVector3d& Input );
+
+        /**
+         * Rounding up for vectors.
+         * @param Input 
+         * @return 
+         */
+        FIntVector2 YASIUMATH_API CeilVector( const FVector2d& Input );
+
+        /**
+         * Rounding up for vectors.
+         * @param Input 
+         * @return 
+         */
+        FIntVector3 YASIUMATH_API CeilVector( const FVector3d& Input );
+
+        /**
+         * Rounding down for vectors.
+         * @param Input 
+         * @return 
+         */
+        FIntVector2 YASIUMATH_API FloorVector( const FVector2d& Input );
+
+        /**
+         * Rounding down for vectors.
+         * @param Input 
+         * @return 
+         */
+        FIntVector3 YASIUMATH_API FloorVector( const FVector3d& Input );
+
+        /**
+         * Snapping function for Vector2.
+         * @param Input Input vector for calculation
+         * @param snapSize 
+         * @return 
+         */
+        FVector2d YASIUMATH_API GridSnapVector( const FVector2d& Input, const float snapSize );
+
+        /**
+         * Snapping function for Vector3.
+         * @param Input Input vector for calculation
+         * @param snapSize 
+         * @return 
+         */
+        FVector3d YASIUMATH_API GridSnapVector( const FVector3d& Input, const float snapSize );
+
+        /**
+         * Snapping function for Vector, each component independently.
+         * @param Input Input vector for calculation
+         * @param SnapComponents Values for snapping each component -> X,Y,Z
+         * @return 
+         */
+        FVector2d YASIUMATH_API GridSnapVector( const FVector2d& Input, const FVector2d SnapComponents );
+
+        /**
+         * Snapping function for Vector, each component independently.
+         * @param Input Input vector for calculation
+         * @param SnapComponents Values for snapping each component -> X,Y,Z
+         * @return 
+         */
+        FVector3d YASIUMATH_API GridSnapVector( const FVector3d& Input, const FVector3d SnapComponents );
+
+        bool YASIUMATH_API IsVectorEqual(
+            const FVector3d& Vec1,
+            const FVector3d& Vec2,
+            const float Eps = YasiuMath::Constants::EPS_Comparison
         );
     }
 }
