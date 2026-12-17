@@ -24,7 +24,7 @@ void USquirrel13::GetLifetimeReplicatedProps( TArray<class FLifetimeProperty>& O
     DOREPLIFETIME(USquirrel13, init_seed);
 }
 
-void USquirrel13::InitBP( int seed, int position )
+void USquirrel13::InitBP( int32 seed, int32 position )
 {
     m_seed = seed;
     init_seed = seed;
@@ -33,16 +33,43 @@ void USquirrel13::InitBP( int seed, int position )
 }
 
 
-int USquirrel13::GetNextInt( const int min, const int max )
+int32 USquirrel13::GetCurrentInt( const int32 min, const int32 max ) const
+{
+    const int diff = max - min;
+    return FMath::RoundToInt(GetCurrentDouble() * diff) + min;
+}
+
+int32 USquirrel13::GetNextInt( const int32 min, const int32 max )
 {
     m_position++;
     return GetCurrentInt(min, max);
 }
 
-int USquirrel13::GetCurrentInt( const int min, const int max ) const
+int32 USquirrel13::GetCurrentIntFast( const int32 min, const int32 max ) const
 {
-    const int diff = max - min;
-    return FMath::RoundToInt(GetCurrentDouble() * diff) + min;
+    return min + (get_current_random() % (max - min + 1));
+}
+
+int32 USquirrel13::GetNextIntFast( const int32 min, const int32 max )
+{
+    m_position++;
+    return GetCurrentIntFast(min, max);
+}
+
+float USquirrel13::GetCurrentFloat() const
+{
+    return static_cast<float>(get_current_random()) / static_cast<float>(UINT32_MAX);
+}
+
+float USquirrel13::GetNextFloat()
+{
+    m_position++;
+    return GetCurrentFloat();
+}
+
+double USquirrel13::GetCurrentDouble() const
+{
+    return static_cast<double>(get_current_random()) / static_cast<double>(UINT32_MAX);
 }
 
 double USquirrel13::GetNextDouble()
@@ -51,22 +78,17 @@ double USquirrel13::GetNextDouble()
     return GetCurrentDouble();
 }
 
-double USquirrel13::GetCurrentDouble() const
-{
-    return static_cast<double>(get_current_random()) / UINT32_MAX;
-}
-
-int USquirrel13::GetPosition() const
+int32 USquirrel13::GetPosition() const
 {
     return m_position;
-};
+}
 
-void USquirrel13::SetPosition( int new_position )
+void USquirrel13::SetPosition( int32 new_position )
 {
     m_position = new_position;
 }
 
-void USquirrel13::OffsetPosition( int offset )
+void USquirrel13::OffsetPosition( int32 offset )
 
 {
     m_position += offset;
@@ -75,14 +97,14 @@ void USquirrel13::OffsetPosition( int offset )
 int32 USquirrel13::GetSeed() const
 {
     return m_seed;
-};
+}
 
-void USquirrel13::SetSeed( int new_seed )
+void USquirrel13::SetSeed( int32 new_seed )
 {
     m_seed = new_seed;
 }
 
-void USquirrel13::SetNoiseVariant( int new_variant )
+void USquirrel13::SetNoiseVariant( int32 new_variant )
 {
     m_variant = new_variant;
 }
@@ -122,13 +144,13 @@ uint32 USquirrel13::get_next_random()
     return get_current_random();
 }
 
-uint32 USquirrel13::RNG_0( int position, unsigned int seed )
+uint32 USquirrel13::RNG_0( int32 position, uint32 seed )
 {
-    constexpr unsigned int BIT_NOISE1 = 0xB5297A42;
-    constexpr unsigned int BIT_NOISE2 = 0x5FE41DA4;
-    constexpr unsigned int BIT_NOISE3 = 0x1B54C4E9;
+    constexpr uint32 BIT_NOISE1 = 0xB5297A42;
+    constexpr uint32 BIT_NOISE2 = 0x5FE41DA4;
+    constexpr uint32 BIT_NOISE3 = 0x1B54C4E9;
 
-    uint32 mangled{(unsigned int)position};
+    uint32 mangled{(uint32)position};
     mangled *= BIT_NOISE1;
     mangled += seed;
     mangled ^= (mangled >> 8);
@@ -140,7 +162,7 @@ uint32 USquirrel13::RNG_0( int position, unsigned int seed )
     return mangled;
 };
 
-uint32 USquirrel13::RNG_1( int position, unsigned int seed )
+uint32 USquirrel13::RNG_1( int32 position, uint32 seed )
 {
     constexpr unsigned int BIT_NOISE1 = 0xB4297B26;
     constexpr unsigned int BIT_NOISE2 = 0x67E23DA5;
@@ -158,7 +180,7 @@ uint32 USquirrel13::RNG_1( int position, unsigned int seed )
     return mangled;
 }
 
-uint32 USquirrel13::RNG_2( int position, unsigned int seed )
+uint32 USquirrel13::RNG_2( int32 position, uint32 seed )
 {
     constexpr unsigned int BIT_NOISE1 = 0xB3297B5D;
     constexpr unsigned int BIT_NOISE2 = 0x67E42D4A;
@@ -176,7 +198,7 @@ uint32 USquirrel13::RNG_2( int position, unsigned int seed )
     return mangled;
 }
 
-uint32 USquirrel13::RNG_3( int position, unsigned int seed )
+uint32 USquirrel13::RNG_3( int32 position, uint32 seed )
 {
     constexpr unsigned int BIT_NOISE1 = 0xC4397B83;
     constexpr unsigned int BIT_NOISE2 = 0x57E31D4A;
@@ -194,7 +216,7 @@ uint32 USquirrel13::RNG_3( int position, unsigned int seed )
     return mangled;
 }
 
-uint32 USquirrel13::RNG_4( int position, unsigned int seed )
+uint32 USquirrel13::RNG_4( int32 position, uint32 seed )
 {
     constexpr unsigned int BIT_NOISE1 = 0x24397B83;
     constexpr unsigned int BIT_NOISE2 = 0x57E11D27;
@@ -212,7 +234,7 @@ uint32 USquirrel13::RNG_4( int position, unsigned int seed )
     return mangled;
 }
 
-uint32 USquirrel13::RNG_5( int position, unsigned int seed )
+uint32 USquirrel13::RNG_5( int32 position, uint32 seed )
 {
     constexpr unsigned int BIT_NOISE1 = 0xC1397B83;
     constexpr unsigned int BIT_NOISE2 = 0x57E31D4A;
@@ -257,7 +279,7 @@ void USquirrel13_RNGComponent::GetLifetimeReplicatedProps( TArray<class FLifetim
     DOREPLIFETIME(USquirrel13_RNGComponent, RNG);
 }
 
-void USquirrel13_RNGComponent::InitBP( int seed, int pos )
+void USquirrel13_RNGComponent::InitBP( int32 seed, int32 pos )
 {
     RNG->InitBP(seed, pos);
 }
@@ -272,24 +294,44 @@ void USquirrel13_RNGComponent::SetSeed( int64 Seed )
     RNG->SetSeed(Seed);
 }
 
-int USquirrel13_RNGComponent::GetPosition() const
+int32 USquirrel13_RNGComponent::GetPosition() const
 {
     return RNG->GetPosition();
 }
 
-void USquirrel13_RNGComponent::SetPosition( int Pos )
+void USquirrel13_RNGComponent::SetPosition( int32 Pos )
 {
     RNG->SetPosition(Pos);
 }
 
-int USquirrel13_RNGComponent::GetCurrentInt( int min, int max ) const
+int32 USquirrel13_RNGComponent::GetCurrentInt( int32 min, int32 max ) const
 {
     return RNG->GetCurrentInt(min, max);
 }
 
-int USquirrel13_RNGComponent::GetNextInt( int min, int max )
+int32 USquirrel13_RNGComponent::GetNextInt( int32 min, int32 max )
 {
     return RNG->GetNextInt(min, max);
+}
+
+int32 USquirrel13_RNGComponent::GetCurrentIntFast( int32 min, int32 max ) const
+{
+    return RNG->GetCurrentIntFast(min, max);
+}
+
+int32 USquirrel13_RNGComponent::GetNextIntFast( int32 min, int32 max )
+{
+    return RNG->GetNextIntFast(min, max);
+}
+
+float USquirrel13_RNGComponent::GetCurrentFloat() const
+{
+    return RNG->GetCurrentFloat();
+}
+
+float USquirrel13_RNGComponent::GetNextFloat()
+{
+    return RNG->GetNextFloat();
 }
 
 double USquirrel13_RNGComponent::GetCurrentDouble() const

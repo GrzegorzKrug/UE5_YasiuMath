@@ -3,9 +3,11 @@
  * All Rights Reserved.
  */
 
+
 #include "YasiuMathUnrealLib.h"
 #include "CoreMinimal.h"
 #include "YasiuMathLib.h"
+
 
 FVector YasiuMath::Rotation::RotateBoundingBox( const FVector& Box, const FQuat& Rotation )
 {
@@ -183,4 +185,14 @@ bool YasiuMath::Numeric::IsVectorEqual( const FVector3d& Vec1, const FVector3d& 
     }
 
     return true;
+}
+
+FLinearColor YasiuMath::Color::InterpColorLinear( float Value01, const FLinearColor& Col0, const FLinearColor& Color1 )
+{
+    return FMath::Lerp(Col0, Color1, FMath::Clamp(Value01, 0.f, 1.f));
+}
+
+FLinearColor YasiuMath::Color::InterpColorHSV( float Value01, const FLinearColor& Col0, const FLinearColor& Color1 )
+{
+    return FLinearColor::LerpUsingHSV(Col0, Color1, FMath::Clamp(Value01, 0.f, 1.f));
 }

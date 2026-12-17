@@ -158,4 +158,25 @@ namespace YasiuMath {
             const float Eps = YasiuMath::Constants::EPS_Comparison
         );
     }
+
+
+    namespace Color {
+        /**
+         * Lerp function for color with clamp.
+         * @param Value01 
+         * @param Col0 
+         * @param Color1 
+         * @return 
+         */
+        FLinearColor YASIUMATH_API InterpColorLinear( float Value01, const FLinearColor& Col0, const FLinearColor& Color1 );
+
+        /**
+         * Lerp function for color with clamp.
+         * @param Value01 
+         * @param Col0 
+         * @param Color1 
+         * @return 
+         */
+        FLinearColor YASIUMATH_API InterpColorHSV( float Value01, const FLinearColor& Col0, const FLinearColor& Color1 );
+    }
 }
