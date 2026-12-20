@@ -347,6 +347,63 @@ bool RNG_Generation_2::RunTest( const FString& Parameters )
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+    RNG_Generation_Valid1,
+    "Plugins.Yasiu.Math.RNG.Valid1",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter
+)
+
+
+/* TESTING VALUES */
+bool RNG_Generation_Valid1::RunTest( const FString& Parameters )
+{
+    constexpr double YASIU_EPS = 0.0001;
+    auto* RNG = NewObject<USquirrel13>();
+
+    const int seed = 66321;
+    const int pos = 4312;
+
+    std::array Ranges = {
+        std::pair<int, int>(0, 1000),
+        std::pair<int, int>(0, 10000),
+        std::pair<int, int>(1000, 3000),
+        std::pair<int, int>(-1000, 15000),
+        std::pair<int, int>(0, 15),
+        std::pair<int, int>(-20, 20),
+        std::pair<int, int>(-35000, 35000),
+
+        /* test of invalid case, it fails */
+        // std::pair<int, int>(15, -20),
+    };
+
+    bool ReturnedMax = false;
+    bool ReturnedMin = false;
+
+    for ( const auto& Pair : Ranges ) {
+        int RMin = Pair.first;
+        int RMax = Pair.second;
+
+        for ( uint32 i = 0; i < 8000; i++ ) {
+            auto ret = RNG->GetNextIntFast(RMin, RMax);
+            TestGreaterEqual(TEXT("IsRangeGreater"), ret, RMin, YASIU_EPS);
+            TestLessEqual(TEXT("Is same number5?"), ret, RMax, YASIU_EPS);
+
+            if ( ret == RMax ) {
+                ReturnedMax = true;
+            }
+            if ( ret == RMin ) {
+                ReturnedMin = true;
+            }
+        }
+    }
+    
+    if ( ReturnedMax && ReturnedMin ) {
+        return true;
+    }
+    
+    return false;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
     RNG_BucketTest1,
     "Plugins.Yasiu.Math.RNG.Buckets.1",
     EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter
@@ -554,7 +611,6 @@ inline bool RNG_BucketTest2::RunTest( const FString& Parameters )
 
     return true;
 }
-
 
 // #endif
 #endif
